@@ -1,0 +1,12 @@
+# Ignore portable Arduino IDE binaries (200+ MB)
+Arduino IDE/
+
+# Ignore Mosquitto runtime data, logs, and credentials
+mosquitto-docker/data/
+mosquitto-docker/logs/
+mosquitto-docker/config/passwd
+mosquitto-docker/flows-backup-before-upgrade.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db

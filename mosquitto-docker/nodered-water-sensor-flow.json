@@ -1,0 +1,779 @@
+[
+  {
+    "id": "f6f2187d.f17ca8",
+    "type": "tab",
+    "label": "Flow 1",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "284402621464ad91",
+    "type": "mqtt-broker",
+    "name": "\tesp32user",
+    "broker": "mosquitto",
+    "port": 1883,
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": 4,
+    "keepalive": 60,
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "024ef9111c29c0df",
+    "type": "mqtt-broker",
+    "name": "mosquitto",
+    "broker": "mosquitto",
+    "port": 1883,
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": 4,
+    "keepalive": 60,
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "c1a8a01e9ad0971e",
+    "type": "ui-base",
+    "name": "My Dashboard",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false,
+    "allowDebugView": true
+  },
+  {
+    "id": "9fc6ff89f73315b9",
+    "type": "ui-theme",
+    "name": "Default Theme",
+    "colors": {
+      "surface": "#fcfcfd",
+      "primary": "#0d74ce",
+      "bgPage": "#f9f9fb",
+      "groupBg": "#ffffff",
+      "groupOutline": "#d9d9e0"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "3cc11d24.ff01a2",
+    "type": "comment",
+    "z": "f6f2187d.f17ca8",
+    "name": "WARNING: please check you have started this container with a volume that is mounted to /data\\n otherwise any flow changes are lost when you redeploy or upgrade the container\\n (e.g. upgrade to a more recent node-red docker image).\\n  If you are using named volumes you can ignore this warning.\\n Double click or see info side panel to learn how to start Node-RED in Docker to save your work",
+    "info": "\nTo start docker with a bind mount volume (-v option), for example:\n\n```\ndocker run -it -p 1880:1880 -v /home/user/node_red_data:/data --name mynodered nodered/node-red\n```\n\nwhere `/home/user/node_red_data` is a directory on your host machine where you want to store your flows.\n\nIf you do not do this then you can experiment and redploy flows, but if you restart or upgrade the container the flows will be disconnected and lost. \n\nThey will still exist in a hidden data volume, which can be recovered using standard docker techniques, but that is much more complex than just starting with a named volume as described above.",
+    "x": 730,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "b72712397fbb56b0",
+    "type": "ui-page",
+    "name": "Dashboard Air",
+    "ui": "c1a8a01e9ad0971e",
+    "path": "/page1",
+    "icon": "water",
+    "layout": "grid",
+    "theme": "9fc6ff89f73315b9",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "tabs": [],
+    "untabbedGroups": "tabs",
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "b1440623da3157e8",
+    "type": "ui-group",
+    "name": "Monitoring Sensor Air ESP32",
+    "page": "b72712397fbb56b0",
+    "width": 12,
+    "height": 1,
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "http_sensor_post",
+    "type": "http in",
+    "z": "f6f2187d.f17ca8",
+    "name": "API POST /api/sensor",
+    "url": "/api/sensor",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 120,
+    "wires": [
+      [
+        "fn_sensor_processor",
+        "fn_http_ok"
+      ]
+    ]
+  },
+  {
+    "id": "fn_http_ok",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Balasan API OK",
+    "func": "msg.statusCode = 200;\nmsg.payload = { ok: true, received: msg.payload };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "x": 410,
+    "y": 80,
+    "wires": [
+      [
+        "http_sensor_res"
+      ]
+    ]
+  },
+  {
+    "id": "http_sensor_res",
+    "type": "http response",
+    "z": "f6f2187d.f17ca8",
+    "name": "HTTP 200",
+    "statusCode": "200",
+    "headers": {
+      "Access-Control-Allow-Origin": "*"
+    },
+    "x": 640,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "http_sensor_get",
+    "type": "http in",
+    "z": "f6f2187d.f17ca8",
+    "name": "API GET /api/sensor",
+    "url": "/api/sensor",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 180,
+    "wires": [
+      [
+        "fn_get_latest"
+      ]
+    ]
+  },
+  {
+    "id": "fn_get_latest",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Ambil Data Terbaru",
+    "func": "msg.payload = { ok: true, data: flow.get('lastReading') || null, counts: flow.get('counts') || { KERING:0, RENDAH:0, SEDANG:0, BAHAYA:0 } };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "x": 410,
+    "y": 180,
+    "wires": [
+      [
+        "http_sensor_res"
+      ]
+    ]
+  },
+  {
+    "id": "http_reset_post",
+    "type": "http in",
+    "z": "f6f2187d.f17ca8",
+    "name": "API POST /api/reset",
+    "url": "/api/reset",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 240,
+    "wires": [
+      [
+        "fn_set_reset_topic",
+        "fn_http_ok"
+      ]
+    ]
+  },
+  {
+    "id": "fn_set_reset_topic",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Trigger Reset",
+    "func": "return { topic: 'reset', payload: 0 };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "x": 390,
+    "y": 240,
+    "wires": [
+      [
+        "fn_sensor_processor"
+      ]
+    ]
+  },
+  {
+    "id": "55b0fd24445781ae",
+    "type": "mqtt in",
+    "z": "f6f2187d.f17ca8",
+    "name": "MQTT Sensor-Air",
+    "topic": "Sensor-Air",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "284402621464ad91",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 340,
+    "wires": [
+      [
+        "fn_sensor_processor"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_in_json",
+    "type": "mqtt in",
+    "z": "f6f2187d.f17ca8",
+    "name": "MQTT praktikum/iot/air",
+    "topic": "praktikum/iot/air",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "284402621464ad91",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 400,
+    "wires": [
+      [
+        "fn_sensor_processor"
+      ]
+    ]
+  },
+  {
+    "id": "ui_btn_reset",
+    "type": "ui-button",
+    "z": "f6f2187d.f17ca8",
+    "group": "b1440623da3157e8",
+    "name": "Reset Grafik",
+    "label": "Reset Grafik & Statistik",
+    "order": 9,
+    "width": 3,
+    "height": 1,
+    "emulateClick": false,
+    "tooltip": "",
+    "color": "",
+    "bgcolor": "",
+    "className": "",
+    "icon": "refresh",
+    "iconPosition": "left",
+    "payload": "reset",
+    "payloadType": "str",
+    "topic": "reset",
+    "topicType": "str",
+    "buttonColor": "#ef4444",
+    "textColor": "#ffffff",
+    "iconColor": "#ffffff",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 150,
+    "y": 470,
+    "wires": [
+      [
+        "fn_sensor_processor"
+      ]
+    ]
+  },
+  {
+    "id": "fn_sensor_processor",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Pengolahan Sensor Air",
+    "func": "// Reset handler\nif (msg.topic === \"reset\") {\n  flow.set(\"counts\", { KERING: 0, RENDAH: 0, SEDANG: 0, BAHAYA: 0 });\n  const emptyChart = { payload: [] };\n  const barReset = { payload: [\n    { zone: \"KERING\", count: 0 },\n    { zone: \"RENDAH\", count: 0 },\n    { zone: \"SEDANG\", count: 0 },\n    { zone: \"BAHAYA\", count: 0 }\n  ] };\n  return [\n    { payload: 0 },\n    { payload: 0 },\n    { payload: \"MENUNGGU DATA\" },\n    { payload: \"0.00 V\" },\n    emptyChart,\n    emptyChart,\n    barReset,\n    { payload: 0 }\n  ];\n}\n\n// Kalibrasi ADC ESP32 (sesuaikan bila sensor kering != 0 atau basah penuh < 4095)\nconst ADC_DRY = Number(flow.get(\"adcDry\") ?? 0);\nconst ADC_WET = Number(flow.get(\"adcWet\") ?? 4095);\nconst THR_LOW = 15;\nconst THR_MID = 50;\nconst THR_HIGH = 80;\n\nlet raw = msg.payload;\nlet adc = null;\nlet persen = null;\nlet tegangan = null;\nlet status = null;\n\nif (raw && typeof raw === \"object\") {\n  const rAdc = raw.nilai_air ?? raw.water_level ?? raw.water ?? raw.adc ?? raw.value ?? raw.raw;\n  if (rAdc !== undefined && !isNaN(Number(rAdc))) adc = Number(rAdc);\n  if (raw.persen !== undefined && !isNaN(Number(raw.persen))) persen = Number(raw.persen);\n  if (raw.tegangan !== undefined && !isNaN(Number(raw.tegangan))) tegangan = Number(raw.tegangan);\n  if (raw.status) status = String(raw.status);\n} else {\n  const s = String(raw ?? \"\").trim();\n  const labelMatch = s.match(/(?:water\\s*sensor|nilai\\s*(?:air)?|adc)\\s*[:=]\\s*(\\d+)/i);\n  if (labelMatch) {\n    adc = Number(labelMatch[1]);\n  } else if (/^-?\\d+(\\.\\d+)?$/.test(s)) {\n    const n = Number(s);\n    if (msg.topic === \"Sensor-Air\" && n >= 0 && n <= 100) {\n      persen = n;\n      adc = Math.round((n / 100) * 4095);\n    } else {\n      adc = n;\n    }\n  } else if (s.startsWith(\"{\")) {\n    try {\n      const obj = JSON.parse(s);\n      const rAdc = obj.nilai_air ?? obj.water_level ?? obj.water ?? obj.adc ?? obj.value ?? obj.raw;\n      if (rAdc !== undefined && !isNaN(Number(rAdc))) adc = Number(rAdc);\n      if (obj.persen !== undefined && !isNaN(Number(obj.persen))) persen = Number(obj.persen);\n      if (obj.tegangan !== undefined && !isNaN(Number(obj.tegangan))) tegangan = Number(obj.tegangan);\n      if (obj.status) status = String(obj.status);\n    } catch (e) {}\n  }\n}\n\nif (adc === null && persen === null) {\n  return null;\n}\n\nif (adc === null) {\n  adc = Math.round(ADC_DRY + (persen / 100) * (ADC_WET - ADC_DRY));\n}\nadc = Math.max(0, Math.min(4095, Math.round(adc)));\n\nif (persen === null) {\n  const span = Math.max(1, ADC_WET - ADC_DRY);\n  persen = ((adc - ADC_DRY) / span) * 100;\n}\npersen = Math.max(0, Math.min(100, Math.round(persen * 10) / 10));\n\nif (tegangan === null) {\n  tegangan = Math.round((adc / 4095) * 3.3 * 100) / 100;\n}\n\nif (!status) {\n  if (persen >= THR_HIGH) status = \"BAHAYA\";\n  else if (persen >= THR_MID) status = \"SEDANG\";\n  else if (persen >= THR_LOW) status = \"RENDAH\";\n  else status = \"KERING\";\n}\n\nconst normStatus = String(status).toUpperCase();\nconst counts = flow.get(\"counts\") || { KERING: 0, RENDAH: 0, SEDANG: 0, BAHAYA: 0 };\nif (counts[normStatus] !== undefined) {\n  counts[normStatus] += 1;\n}\nflow.set(\"counts\", counts);\nflow.set(\"lastReading\", { nilai_air: adc, persen, tegangan, status: normStatus, ts: Date.now() });\n\nconst barData = [\n  { zone: \"KERING\", count: counts.KERING },\n  { zone: \"RENDAH\", count: counts.RENDAH },\n  { zone: \"SEDANG\", count: counts.SEDANG },\n  { zone: \"BAHAYA\", count: counts.BAHAYA }\n];\n\nreturn [\n  { payload: persen, topic: \"Level (%)\" },\n  { payload: adc, topic: \"ADC (0-4095)\" },\n  { payload: normStatus },\n  { payload: tegangan.toFixed(2) + \" V\" },\n  { payload: persen, topic: \"Ketinggian Air (%)\" },\n  { payload: adc, topic: \"Nilai ADC\" },\n  { payload: barData },\n  { payload: { nilai_air: adc, persen, tegangan, status: normStatus } }\n];",
+    "outputs": 8,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "if (!flow.get('counts')) { flow.set('counts', { KERING: 0, RENDAH: 0, SEDANG: 0, BAHAYA: 0 }); }",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 360,
+    "wires": [
+      [
+        "ed921a6edb624c33",
+        "ui_prog_level"
+      ],
+      [
+        "ui_gauge_adc"
+      ],
+      [
+        "ui_text_status"
+      ],
+      [
+        "ui_text_volt"
+      ],
+      [
+        "ui_chart_pct"
+      ],
+      [
+        "ui_chart_adc"
+      ],
+      [
+        "ui_chart_bar"
+      ],
+      [
+        "03e4dd42dc25cb67"
+      ]
+    ]
+  },
+  {
+    "id": "ed921a6edb624c33",
+    "type": "ui-gauge",
+    "z": "f6f2187d.f17ca8",
+    "name": "Gauge Ketinggian Air (%)",
+    "group": "b1440623da3157e8",
+    "order": 1,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 4,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Ketinggian Air (%)",
+    "alwaysShowTitle": true,
+    "floatingTitlePosition": "top-left",
+    "units": "%",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": 0,
+        "color": "#38bdf8",
+        "text": "",
+        "textType": "label"
+      },
+      {
+        "from": 50,
+        "color": "#10b981",
+        "text": "",
+        "textType": "label"
+      },
+      {
+        "from": 80,
+        "color": "#ef4444",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": 100,
+    "sizeThickness": 18,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 740,
+    "y": 220,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ui_gauge_adc",
+    "type": "ui-gauge",
+    "z": "f6f2187d.f17ca8",
+    "name": "Gauge Nilai ADC (0-4095)",
+    "group": "b1440623da3157e8",
+    "order": 2,
+    "value": "payload",
+    "valueType": "msg",
+    "width": 4,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "Nilai Sensor ADC",
+    "alwaysShowTitle": true,
+    "floatingTitlePosition": "top-left",
+    "units": "ADC",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": 0,
+        "color": "#94a3b8",
+        "text": "",
+        "textType": "label"
+      },
+      {
+        "from": 600,
+        "color": "#38bdf8",
+        "text": "",
+        "textType": "label"
+      },
+      {
+        "from": 2048,
+        "color": "#10b981",
+        "text": "",
+        "textType": "label"
+      },
+      {
+        "from": 3200,
+        "color": "#ef4444",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": 4095,
+    "sizeThickness": 18,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 740,
+    "y": 270,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ui_text_status",
+    "type": "ui-text",
+    "z": "f6f2187d.f17ca8",
+    "group": "b1440623da3157e8",
+    "order": 3,
+    "width": 4,
+    "height": 1,
+    "name": "Status Air",
+    "label": "Status Air",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 18,
+    "color": "#0d74ce",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 710,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "ui_text_volt",
+    "type": "ui-text",
+    "z": "f6f2187d.f17ca8",
+    "group": "b1440623da3157e8",
+    "order": 4,
+    "width": 4,
+    "height": 1,
+    "name": "Tegangan Sensor",
+    "label": "Tegangan Estimasi",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 18,
+    "color": "#7c3aed",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 730,
+    "y": 365,
+    "wires": []
+  },
+  {
+    "id": "ui_prog_level",
+    "type": "ui-progress",
+    "z": "f6f2187d.f17ca8",
+    "group": "b1440623da3157e8",
+    "name": "Progress Level Air",
+    "label": "Bar Level Air (%)",
+    "order": 5,
+    "width": 4,
+    "height": 1,
+    "min": 0,
+    "max": 100,
+    "color": "#0284c7",
+    "value": "payload",
+    "valueType": "msg",
+    "showValue": true,
+    "x": 730,
+    "y": 410,
+    "wires": []
+  },
+  {
+    "id": "ui_chart_pct",
+    "type": "ui-chart",
+    "z": "f6f2187d.f17ca8",
+    "group": "b1440623da3157e8",
+    "name": "Grafik Ketinggian Air (%)",
+    "label": "Grafik Realtime Ketinggian Air (%)",
+    "order": 6,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "Waktu",
+    "xAxisProperty": null,
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "%",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "100",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 3,
+    "showLegend": false,
+    "removeOlder": 2,
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "60",
+    "colors": [
+      "#0ea5e9"
+    ],
+    "textColor": [
+      "#64748b"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e2e8f0"
+    ],
+    "gridColorDefault": true,
+    "width": 6,
+    "height": 4,
+    "className": "",
+    "interpolation": "smooth",
+    "x": 750,
+    "y": 460,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ui_chart_adc",
+    "type": "ui-chart",
+    "z": "f6f2187d.f17ca8",
+    "group": "b1440623da3157e8",
+    "name": "Grafik Nilai ADC",
+    "label": "Grafik Realtime Nilai ADC (0-4095)",
+    "order": 7,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "Waktu",
+    "xAxisProperty": null,
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "ADC",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "4095",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 3,
+    "showLegend": false,
+    "removeOlder": 2,
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "60",
+    "colors": [
+      "#8b5cf6"
+    ],
+    "textColor": [
+      "#64748b"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e2e8f0"
+    ],
+    "gridColorDefault": true,
+    "width": 6,
+    "height": 4,
+    "className": "",
+    "interpolation": "linear",
+    "x": 730,
+    "y": 510,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ui_chart_bar",
+    "type": "ui-chart",
+    "z": "f6f2187d.f17ca8",
+    "group": "b1440623da3157e8",
+    "name": "Diagram Batang Zona Status",
+    "label": "Histogram Distribusi Zona Status",
+    "order": 8,
+    "chartType": "bar",
+    "category": "zone",
+    "categoryType": "property",
+    "xAxisLabel": "Status",
+    "xAxisProperty": "zone",
+    "xAxisPropertyType": "property",
+    "xAxisType": "category",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "Jumlah",
+    "yAxisProperty": "count",
+    "yAxisPropertyType": "property",
+    "ymin": "0",
+    "ymax": "",
+    "bins": 10,
+    "action": "replace",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": false,
+    "removeOlder": 1,
+    "removeOlderUnit": "3600",
+    "removeOlderPoints": "",
+    "colors": [
+      "#94a3b8",
+      "#38bdf8",
+      "#10b981",
+      "#ef4444"
+    ],
+    "textColor": [
+      "#64748b"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e2e8f0"
+    ],
+    "gridColorDefault": true,
+    "width": 9,
+    "height": 4,
+    "className": "",
+    "interpolation": "linear",
+    "x": 760,
+    "y": 560,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "03e4dd42dc25cb67",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "Nilai Sensor Air",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 720,
+    "y": 615,
+    "wires": []
+  }
+]
